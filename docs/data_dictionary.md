@@ -127,3 +127,4 @@ Bu tablo, Metabase dashboard üzerinde kategori bazında net satışların, kate
 - `gross_sales` indirim öncesi, `net_sales` ise indirim sonrası satış tutarını ifade eder.
 - Armut hizmet kategorileri ile perakende ürün kategorileri arasında doğrudan eşleştirme yapılmamıştır.
 - Kaynakta kayıt bulunm
+- **Armut veri kapsamı:** 2024 kayıtları 6 Ağustos–31 Aralık tarihleri arasındadır; 2024 yılının tamamı kaynak veride bulunmamaktadır. Seed dosyasında kaydı olmayan günler `unknown` kategorisiyle ve 0 hizmet talebiyle gösterilmiştir. Bu sıfırlar, o günlerde kesinlikle talep olmadığı anlamına gelmez.
