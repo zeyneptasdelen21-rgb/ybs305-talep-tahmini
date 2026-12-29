@@ -57,3 +57,4 @@ Gün, kategori, `order_lines`, `units_sold` ve `net_sales` alanları. Armut kate
 - `order_lines` kaynak satır sayısıdır, sipariş kimlikleri temizleme öncesinde tekil olsa dahi birden çok satırın aynı siparişe ait olup olmadığı semantik olarak doğrulanmamıştır.
 - Günlük gözlemler bağımsız değildir. İstatistiksel karşılaştırmada mevsimsellik, haftanın günü, trend ve otokorelasyon dikkate alınmalıdır.
 - Veri hacmi ve kapsamı nedeniyle sonuçlar keşifsel/prototip olarak raporlanır.
+- **Armut veri kapsamı:** 2024 kayıtları 6 Ağustos–31 Aralık tarihleri arasındadır; 2024 yılının tamamı kaynak veride bulunmamaktadır. Seed dosyasında kaydı olmayan günler `unknown` kategorisiyle ve 0 hizmet talebiyle gösterilmiştir. Bu sıfırlar, o günlerde kesinlikle talep olmadığı anlamına gelmez.
