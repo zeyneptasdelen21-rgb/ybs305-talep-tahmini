@@ -8,16 +8,31 @@
 - **Algoritmalar:** Random Forest Regressor ve HistGradientBoosting Regressor; her ikisi için perakende-geçmişi baz çizgisi ve gecikmeli Armut değişkenleri eklenmiş deney karşılaştırılır. Canlı tahmin Armut değişkeni olmadan yapılır; bu karşılaştırma ek verinin faydasını keşifsel ölçer.
 - **Bölme:** Tarihe göre sıralanmış gözlemlerin ilk %80'i eğitim, son %20'si test; rastgele karıştırma yok.
 - **Metrikler:** MAE, RMSE ve WAPE. Test MAE'si düşük algoritma seçilir.
-- **İlk test sonuçları (son %20, 1 adım ileri):**
 
-  | Algoritma / özellikler | MAE (adet) | RMSE (adet) | WAPE |
-  |---|---:|---:|---:|
-  | HistGradientBoosting, perakende geçmişi | 9.872 | 13.560 | 38.19% |
-  | Random Forest, perakende geçmişi | 9.974 | 13.939 | 38.58% |
-  | HistGradientBoosting + gecikmeli Armut | 10.100 | 14.517 | 39.07% |
-  | Random Forest + gecikmeli Armut | 10.323 | 14.687 | 39.93% |
+## Model değerlendirme sonuçları
 
-  Bu test diliminde gecikmeli Armut sayımları tahmin hatasını düşürmedi. Günlük eşzamanlı korelasyon ayrı keşifsel analizdir; tek başına tahmin faydası veya nedensellik göstermez. Ayrıntılar `docs/analysis_summary.md` dosyasındadır.
+Günlük perakende ürün satış adedini tahmin etmek için Random Forest ve HistGradientBoosting algoritmaları kullanılmıştır.
+
+| Model | MAE | RMSE | WAPE |
+
+|---|---:|---:|---:|
+
+| Random Forest | 8,803 | 11,135 | %34,22 |
+
+| Random Forest + Armut | 8,891 | 11,375 | %34,56 |
+
+| HistGradientBoosting | 8,492 | 10,937 | %33,01 |
+
+| HistGradientBoosting + Armut | 8,883 | 11,453 | %34,53 |
+
+## Sonuç
+
+En düşük MAE değerini HistGradientBoosting modeli vermiştir. Bu nedenle tahmin modeli olarak seçilmiştir.
+
+Armut verisinin eklenmesi bu değerlendirmede tahmin hatasını azaltmamıştır.
+
+Model, geçmiş perakende satışlarından yararlanarak 7 günlük ürün satış tahmini üretmektedir.
+
 - **Veri:** 2024 yılı, 2.000 kaynak perakende satırı; günlük agregalar.
 - **Bilinen sınırlılıklar:** Tek yıllık kısa seri; stok/elde kalmama veya promosyon kayıtları yok; kaynak temsil gücü bilinmiyor; modelde Armut hizmet sayısı kullanılmıyor çünkü coğrafi ve anlamsal eşleşme kanıtı yok. Bu nedenle sonuçlar gerçek sipariş/stok kararlarında kullanılmamalıdır.
 - **Etik/gizlilik:** Model anonim günlük agregalarda çalışır; kişi bazında tahmin yapmaz.
