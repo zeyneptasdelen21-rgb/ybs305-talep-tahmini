@@ -24,6 +24,8 @@ Günlük Armut hizmet kayıtları ile NovaPerakende ürün satışları arasınd
 
 İlk kronolojik testte en düşük hata, yalnızca perakende geçmişi ve takvim özelliklerini kullanan HistGradientBoosting modelinde elde edilmiştir (MAE: 9,872 adet; WAPE: %38,19). Armut verisini eklemek bu testte tahmin hatasını düşürmemiştir. Bu nedenle mevcut model sonuçları bir ders prototipi olarak değerlendirilmelidir; gerçek satın alma veya stok kararlarında doğrudan kullanılmamalıdır.
 
+Son kronolojik testte en düşük MAE değeri 8,492 ve WAPE değeri %33,01 ile yalnızca perakende geçmişini kullanan HistGradientBoosting modelinde elde edilmiştir. Armut verisinin eklenmesi bu değerlendirmede tahmin hatasını azaltmamıştır.
+
 
 ## Kurulum ve Çalıştırma
 
