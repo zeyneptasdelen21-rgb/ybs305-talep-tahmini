@@ -18,14 +18,38 @@ Ham kaynak dosyalarındaki kullanıcı, hizmet, müşteri ve sipariş kimlikleri
 
 Veri hazırlama adımları Python ile yürütülür. PostgreSQL veri ambarı Docker Compose ile çalıştırılır; dbt modelleri veriyi staging, ara model ve mart katmanlarından geçirir. dbt testleri temel veri kalitesi kontrollerini yapar. Temiz mart verileri dashboard ve tahmin çalışmasında kullanılır.
 
-## Analiz ve ilk bulgular
+## Analiz ve Model Sonuçları
+ 
+Günlük Armut hizmet kayıtları ile NovaPerakende ürün satışları arasındaki ilişki incelenmiştir.
+ 
+Perakende ürün satış adedini tahmin etmek için Random Forest ve HistGradientBoosting algoritmaları kullanılmıştır. Her iki algoritma, Armut verisi eklenerek ve eklenmeden değerlendirilmiştir.
+ 
+### Model Değerlendirme Sonuçları
+ 
+| Model | MAE | RMSE | WAPE |
 
-Günlük Armut hizmet kayıtları ile NovaPerakende ürün satışları arasındaki eşzamanlı ilişki incelenmiştir. Talep tahmini için NovaPerakende’nin geçmiş satışları ve takvim özellikleri kullanılarak iki algoritma karşılaştırılmış; Armut’un gecikmeli günlük sayımlarının eklenmesinin etkisi ayrıca değerlendirilmiştir.
+|---|---:|---:|---:|
 
-İlk kronolojik testte en düşük hata, yalnızca perakende geçmişi ve takvim özelliklerini kullanan HistGradientBoosting modelinde elde edilmiştir (MAE: 9,872 adet; WAPE: %38,19). Armut verisini eklemek bu testte tahmin hatasını düşürmemiştir. Bu nedenle mevcut model sonuçları bir ders prototipi olarak değerlendirilmelidir; gerçek satın alma veya stok kararlarında doğrudan kullanılmamalıdır.
+| Random Forest | 8,803 | 11,135 | %34,22 |
 
-Son kronolojik testte en düşük MAE değeri 8,492 ve WAPE değeri %33,01 ile yalnızca perakende geçmişini kullanan HistGradientBoosting modelinde elde edilmiştir. Armut verisinin eklenmesi bu değerlendirmede tahmin hatasını azaltmamıştır.
+| Random Forest + Armut | 8,891 | 11,375 | %34,56 |
 
+| HistGradientBoosting | 8,492 | 10,937 | %33,01 |
+
+| HistGradientBoosting + Armut | 8,883 | 11,453 | %34,53 |
+ 
+### Sonuç
+ 
+En düşük MAE değerini HistGradientBoosting modeli vermiştir. Bu nedenle perakende geçmişini kullanan HistGradientBoosting modeli seçilmiştir.
+ 
+Armut verisinin eklenmesi bu değerlendirmede tahmin hatasını azaltmamıştır.
+ 
+Model, geçmiş perakende satışlarından yararlanarak 7 günlük ürün satış tahmini üretmektedir.
+ 
+Veriler 2024 yılıyla sınırlıdır. Stok ve tedarik süresi bilgileri bulunmadığından tahminler eğitim amaçlı bir prototip olarak değerlendirilmelidir.
+ 
+Ayrıntılar için [Model Kartı](docs/model_card.md) incelenebilir.
+ 
 
 ## Kurulum ve Çalıştırma
 
@@ -189,6 +213,38 @@ Projenin yerel geliştirme ortamında yapılan kontroller sonucunda:
 
 Bu sonuçlar, projenin veri işleme ve görselleştirme bileşenlerinin yerel ortamda başarıyla çalıştığını göstermektedir.
 
+ 
+## Talep Tahmin Modelinin Çalıştırılması
+ 
+Model kodu `model/train.py` dosyasında bulunmaktadır.
+ 
+Docker Desktop açıkken proje ana klasöründe şu komutu çalıştırın.
+ 
+```powershell
+
+docker compose run --rm --entrypoint python project /workspace/model/train.py
+
+```
+ 
+Bu komut iki algoritmayı değerlendirir ve 7 günlük ürün satış tahmini üretir.
+ 
+Oluşturulan dosyalar
+ 
+- `model/artifacts/evaluation.json` — Model değerlendirme sonuçları
+
+- `model/artifacts/forecast_next_7_days.csv` — 7 günlük tahmin sonuçları
+ 
+Bu dosyalar yerel bilgisayarda oluşturulur.
+ 
+## Tahmin Uygulaması
+ 
+Streamlit uygulaması `app/app.py` dosyasında bulunmaktadır.
+ 
+Uygulamada günlük talep karşılaştırması, satış grafikleri,
+
+model değerlendirme sonuçları ve 7 günlük tahmin görüntülenebilir.
+ 
+ 
 ## Ekip çalışması
 Aidana Almas — Veri hazırlama.
 Rümeysa Kocatürk ve Zeynep Taşdelen — dbt dönüşümleri ve veri kontrolleri.
