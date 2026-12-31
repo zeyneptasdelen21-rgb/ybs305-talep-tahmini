@@ -246,9 +246,12 @@ model değerlendirme sonuçları ve 7 günlük tahmin görüntülenebilir.
  
  
 ## Ekip çalışması
-Aidana Almas — Veri hazırlama.
-Rümeysa Kocatürk ve Zeynep Taşdelen — dbt dönüşümleri ve veri kontrolleri.
-Mercan Taşlıtlarla ve Helin Oğur — Dashboard çalışmaları.
+Aidana Almas | İlk veri hazırlama, veri temizleme ve veri kalitesi kontrolleri |
+| Rümeysa Kocatürk | dbt modelleri, veri dönüşümleri, veri kontrolleri ve talep tahmin modeli oluşturma |
+| Zeynep Taşdelen | dbt modelleri, veri dönüşümleri, veri kontrolleri ve talep tahmin modeli oluşturma |
+| Mercan | Dashboard çalışmaları ve model sonuçlarının değerlendirilmesi |
+| Helin Oğur | Dashboard çalışmaları ve uygulamanın yayına hazırlanması |
+bağlam menüsü var
 
 
 
