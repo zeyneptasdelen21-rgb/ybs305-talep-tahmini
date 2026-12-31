@@ -27,7 +27,9 @@ def features(frame: pd.DataFrame) -> pd.DataFrame:
     x["armut_lag_1"] = armut.shift(1)
     x["armut_lag_7"] = armut.shift(7)
     x["target"] = y
-    return x.dropna(subset=RETAIL_FEATURES + ARMUT_FEATURES + ["target"]).reset_index(drop=True)
+    return x.dropna(
+    subset=RETAIL_FEATURES + ["target"]).reset_index(drop=True)
+ 
 
 def evaluate_models(frame: pd.DataFrame) -> tuple[pd.DataFrame, dict, str]:
     data = features(frame)
