@@ -212,25 +212,38 @@ Projenin yerel geliştirme ortamında yapılan kontroller sonucunda:
 - Metabase dashboard oluşturulmuş ve filtreleri test edilmiştir.
 
 Bu sonuçlar, projenin veri işleme ve görselleştirme bileşenlerinin yerel ortamda başarıyla çalıştığını göstermektedir.
+
+ 
 ## Talep Tahmin Modelinin Çalıştırılması
  
 Model kodu `model/train.py` dosyasında bulunmaktadır.
  
 Docker Desktop açıkken proje ana klasöründe şu komutu çalıştırın.
- docker compose run --rm --entrypoint python project /workspace/model/train.py
- Komut çalıştırıldığında model sonuçları ve 7 günlük tahmin oluşturulur.
  
-- `model/artifacts/evaluation.json` — Değerlendirme sonuçları
+```powershell
 
-- `model/artifacts/forecast_next_7_days.csv` — 7 günlük tahmin
+docker compose run --rm --entrypoint python project /workspace/model/train.py
+
+```
  
-Bu dosyalar yerel olarak oluşturulur.
+Bu komut iki algoritmayı değerlendirir ve 7 günlük ürün satış tahmini üretir.
+ 
+Oluşturulan dosyalar
+ 
+- `model/artifacts/evaluation.json` — Model değerlendirme sonuçları
+
+- `model/artifacts/forecast_next_7_days.csv` — 7 günlük tahmin sonuçları
+ 
+Bu dosyalar yerel bilgisayarda oluşturulur.
  
 ## Tahmin Uygulaması
  
 Streamlit uygulaması `app/app.py` dosyasında bulunmaktadır.
  
-Uygulamada günlük talep karşılaştırması, satış grafikleri, model değerlendirme sonuçları ve 7 günlük tahmin görüntülenebilir.
+Uygulamada günlük talep karşılaştırması, satış grafikleri,
+
+model değerlendirme sonuçları ve 7 günlük tahmin görüntülenebilir.
+ 
  
 ## Ekip çalışması
 Aidana Almas — Veri hazırlama.
